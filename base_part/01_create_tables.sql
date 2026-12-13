@@ -1,5 +1,6 @@
 DROP SCHEMA IF EXISTS school CASCADE;
 CREATE SCHEMA school;
+SET search_path TO school;
 
 CREATE TABLE organization (
     organization_id SERIAL PRIMARY KEY,
