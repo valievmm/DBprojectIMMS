@@ -40,18 +40,23 @@
 Таблицы `subject` и `user_role` — справочники: набор из 24 школьных предметов соответствует учебному плану, а роли состоят из 10 общих и 24 ролей учителей (по одной на предмет). В остальных таблицах не менее 50 строк.
 
 ## Запуск
+Для работы нужны PostgreSQL, psql и расширение PostgreSQL в Visual Studio Code.
 
-Нужны PostgreSQL и `psql`. Скрипты запускаются из папки `base_part` (в `02_load_data.sql` относительные пути `../data/...`):
+Первоначальная настройка:
+1. В VS Code подключись к базе данных school_db.
+2. Открой base_part/01_create_tables.sql и выполни скрипт. Он создаст схему school и таблицы.
+3. Один раз загрузи CSV через PowerShell. Открой терминал в папке base_part и выполни:
+   chcp 65001
+   $env:PGCLIENTENCODING = "UTF8"
+   psql -U postgres -d school_db -f .\02_load_data.sql
+Выполнение запросов:
+1. Открой base_part/03_queries.sql в VS Code.
+2. Подключи SQL-редактор к базе school_db.
+3. Запускай запросы по отдельности или вместе. Результаты SELECT отображаются в панели PostgreSQL Query Results.
+Повторный запуск
+При обычной работе достаточно открыть 03_queries.sql и выполнить нужные запросы. Повторно создавать таблицы и загружать CSV не нужно — данные сохраняются в PostgreSQL.
 
-```bash
-cd base_part
-createdb -U postgres school_db
-psql -U postgres -d school_db -f 01_create_tables.sql
-psql -U postgres -d school_db -f 02_load_data.sql
-psql -U postgres -d school_db -f 03_queries.sql
-```
-
-Скрипт `01_create_tables.sql` пересоздаёт схему `school`, поэтому запуск можно повторять. Если кириллица в консоли Windows отображается неверно, выполните `chcp 65001` и `set PGCLIENTENCODING=UTF8`.
+Важно: 01_create_tables.sql пересоздаёт схему school и удаляет находящиеся в ней таблицы и данные. После его повторного запуска CSV нужно загрузить заново.
 
 ## Запросы
 
